@@ -1,0 +1,2940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tri-State Skills-First Hiring Lab | Sussex NJ, Orange NY, Pike PA</title>
+  <meta name="description" content="Practical hiring cost math, job-posting cleanup, and 30-minute skills testing for employers in Sussex County (NJ), Orange County (NY), and Pike County (PA).">
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & BASE RESET (Zero-Dependency System Font Stack)
+       ========================================================================== */
+    :root {
+      --navy-950: #0f172a;
+      --navy-900: #1e293b;
+      --navy-800: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+
+      --teal-700: #0f766e;
+      --teal-600: #0d9488;
+      --teal-500: #14b8a6;
+      --teal-100: #ccfbf1;
+      --teal-50: #f0fdfa;
+
+      --amber-700: #b45309;
+      --amber-600: #d97706;
+      --amber-100: #fef3c7;
+      --amber-50: #fffbeb;
+
+      --red-700: #b91c1c;
+      --red-600: #dc2626;
+      --red-100: #fee2e2;
+      --red-50: #fef2f2;
+
+      --indigo-600: #4f46e5;
+      --indigo-100: #e0e7ff;
+      --purple-600: #7c3aed;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.12);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--slate-50);
+      color: var(--navy-950);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       LAYOUT & HEADER
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .site-header {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 100%);
+      color: var(--white);
+      padding: 2rem 0 1.5rem;
+      border-bottom: 4px solid var(--teal-600);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+
+    .header-brand {
+      max-width: 720px;
+    }
+
+    .brand-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal-100);
+      background: rgba(13, 148, 136, 0.25);
+      border: 1px solid rgba(20, 184, 166, 0.4);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .site-header h1 {
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+    }
+
+    .site-header p.subtitle {
+      color: var(--slate-300);
+      font-size: 1rem;
+      max-width: 680px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--teal-500);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background-color: var(--teal-600);
+      color: var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--teal-700);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--white);
+      color: var(--navy-900);
+      border-color: var(--slate-300);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--slate-100);
+      border-color: var(--slate-400);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--slate-600);
+      border-color: var(--slate-200);
+      font-size: 0.85rem;
+      padding: 0.45rem 0.85rem;
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--slate-100);
+      color: var(--navy-950);
+    }
+
+    /* Navigation & County Preset Bar */
+    .sticky-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toolbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 0;
+    }
+
+    .module-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .nav-pill {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--slate-600);
+      text-decoration: none;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      background: var(--slate-100);
+      transition: all 0.15s ease;
+    }
+
+    .nav-pill:hover {
+      background: var(--navy-900);
+      color: var(--white);
+    }
+
+    .county-switcher {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .county-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-500);
+      margin-right: 0.25rem;
+    }
+
+    .county-btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.42rem 0.8rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      color: var(--navy-900);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .county-btn:hover {
+      border-color: var(--navy-800);
+    }
+
+    .county-btn.active {
+      background: var(--navy-950);
+      color: var(--white);
+      border-color: var(--navy-950);
+    }
+
+    /* County Context Strip */
+    .context-strip {
+      background: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 0.65rem 0;
+    }
+
+    .context-strip-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--navy-800);
+    }
+
+    .context-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .badge-slate { background: var(--slate-100); color: var(--navy-900); border: 1px solid var(--slate-200); }
+    .badge-teal { background: var(--teal-100); color: var(--teal-700); }
+    .badge-amber { background: var(--amber-100); color: var(--amber-700); }
+    .badge-red { background: var(--red-100); color: var(--red-700); }
+
+    /* ==========================================================================
+       SECTIONS & CARDS
+       ========================================================================== */
+    main {
+      padding: 2rem 0 4rem;
+    }
+
+    .module-section {
+      margin-bottom: 3rem;
+      scroll-margin-top: 5.5rem;
+    }
+
+    .section-header {
+      margin-bottom: 1.25rem;
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal-700);
+      margin-bottom: 0.25rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      font-weight: 800;
+      color: var(--navy-950);
+      letter-spacing: -0.015em;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-header p {
+      color: var(--slate-600);
+      font-size: 0.96rem;
+      max-width: 780px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy-950);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 960px) {
+      .grid-2.sim-layout {
+        grid-template-columns: 390px 1fr;
+        align-items: start;
+      }
+      .grid-2.equal {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       FORM CONTROLS
+       ========================================================================== */
+    .control-group {
+      margin-bottom: 1.15rem;
+    }
+
+    .control-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      margin-bottom: 0.4rem;
+    }
+
+    .control-hint {
+      font-size: 0.78rem;
+      color: var(--slate-500);
+      margin-top: 0.25rem;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--teal-600);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    input[type="number"],
+    input[type="text"] {
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 0.5rem 0.7rem;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      color: var(--navy-950);
+      background: var(--white);
+      transition: border-color 0.15s ease;
+    }
+
+    input[type="number"]:focus,
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--teal-600);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+    }
+
+    .num-compact {
+      width: 92px;
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .warning-box {
+      background: var(--red-50);
+      border: 1px solid var(--red-100);
+      color: var(--red-700);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-sm);
+      margin-top: 0.45rem;
+      display: none;
+    }
+
+    .warning-box.visible {
+      display: block;
+    }
+
+    /* Segmented Control */
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--slate-100);
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-200);
+      gap: 3px;
+    }
+
+    .seg-btn {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.45rem 0.35rem;
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--slate-600);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--white);
+      color: var(--navy-950);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Toggle Switch */
+    .toggle-card {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 0.85rem;
+      background: var(--amber-50);
+      border: 1px solid var(--amber-100);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+    }
+
+    .toggle-card-text strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--navy-950);
+      margin-bottom: 0.15rem;
+    }
+
+    .toggle-card-text span {
+      display: block;
+      font-size: 0.79rem;
+      color: var(--slate-600);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider-pill {
+      position: absolute;
+      inset: 0;
+      background-color: var(--slate-300);
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+
+    .slider-pill::before {
+      content: "";
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: var(--white);
+      border-radius: 50%;
+      transition: 0.2s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .switch input:checked + .slider-pill {
+      background-color: var(--red-600);
+    }
+
+    .switch input:checked + .slider-pill::before {
+      transform: translateX(20px);
+    }
+
+    /* Collapsible Details */
+    details.assumptions-panel {
+      margin-top: 1.25rem;
+      border-top: 1px solid var(--slate-200);
+      padding-top: 1rem;
+    }
+
+    details.assumptions-panel summary {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.35rem 0;
+    }
+
+    details.assumptions-panel summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.assumptions-panel summary::after {
+      content: "+ Expand";
+      font-size: 0.78rem;
+      color: var(--teal-700);
+      font-weight: 600;
+    }
+
+    details.assumptions-panel[open] summary::after {
+      content: "− Collapse";
+    }
+
+    .assumptions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-top: 0.85rem;
+    }
+
+    .assumptions-grid .full {
+      grid-column: 1 / -1;
+    }
+
+    .mini-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--slate-600);
+      margin-bottom: 0.25rem;
+    }
+
+    .mini-input {
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       MODULE 1: KPI CARDS & SVG CHART
+       ========================================================================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .kpi-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    .kpi-card.highlight-teal {
+      background: var(--teal-50);
+      border-color: var(--teal-100);
+    }
+
+    .kpi-card.highlight-amber {
+      background: var(--amber-50);
+      border-color: var(--amber-100);
+    }
+
+    .kpi-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate-500);
+      margin-bottom: 0.3rem;
+    }
+
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--navy-950);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .kpi-card.highlight-teal .kpi-value { color: var(--teal-700); }
+    .kpi-card.highlight-amber .kpi-value { color: var(--amber-700); }
+
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--slate-600);
+      margin-top: 0.25rem;
+    }
+
+    /* SVG Chart Container & Tooltip */
+    .chart-wrapper {
+      position: relative;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.1rem;
+      margin-bottom: 1rem;
+      font-size: 0.78rem;
+      color: var(--navy-800);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 600;
+    }
+
+    .legend-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .svg-chart {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .svg-segment {
+      cursor: pointer;
+      transition: opacity 0.15s ease, filter 0.15s ease;
+    }
+
+    .svg-segment:hover,
+    .svg-segment:focus {
+      opacity: 0.9;
+      filter: brightness(1.06);
+      outline: none;
+    }
+
+    .chart-tooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 100;
+      background: var(--navy-950);
+      color: var(--white);
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.8rem;
+      max-width: 290px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+
+    .chart-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .chart-tooltip strong {
+      display: block;
+      font-size: 0.84rem;
+      margin-bottom: 0.2rem;
+      color: var(--teal-100);
+    }
+
+    .chart-tooltip .tt-amount {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 0.25rem;
+    }
+
+    .chart-tooltip .tt-formula {
+      color: var(--slate-300);
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+
+    /* Breakdown Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      padding: 0.65rem 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    table.data-table th {
+      background: var(--slate-50);
+      font-weight: 700;
+      color: var(--navy-900);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    table.data-table td.num,
+    table.data-table th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.data-table tr.total-row td {
+      background: var(--slate-100);
+      font-weight: 800;
+      color: var(--navy-950);
+      border-bottom: none;
+    }
+
+    .benchmark-note {
+      margin-top: 1rem;
+      font-size: 0.79rem;
+      color: var(--slate-600);
+      background: var(--slate-50);
+      border-left: 3px solid var(--slate-400);
+      padding: 0.7rem 0.9rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    /* ==========================================================================
+       MODULE 2: ROLE OVERLOAD & JOB POSTING
+       ========================================================================== */
+    .domain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+    }
+
+    .domain-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      background: var(--white);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .domain-item:hover {
+      border-color: var(--teal-500);
+      background: var(--slate-50);
+    }
+
+    .domain-item input[type="checkbox"] {
+      margin-top: 2px;
+      accent-color: var(--teal-600);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .domain-item.checked {
+      border-color: var(--teal-600);
+      background: var(--teal-50);
+      color: var(--navy-950);
+      font-weight: 600;
+    }
+
+    .score-meter-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .meter-bar {
+      width: 100%;
+      height: 12px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .flags-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+
+    .flag-item {
+      padding: 0.75rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-200);
+      background: var(--slate-50);
+      font-size: 0.84rem;
+    }
+
+    .flag-item.active-warn {
+      background: var(--amber-50);
+      border-color: var(--amber-100);
+    }
+
+    .flag-item.active-danger {
+      background: var(--red-50);
+      border-color: var(--red-100);
+    }
+
+    .flag-item.active-ok {
+      background: var(--teal-50);
+      border-color: var(--teal-100);
+    }
+
+    .flag-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .posting-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    @media (min-width: 860px) {
+      .posting-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .posting-card {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--slate-200);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .posting-header {
+      padding: 0.8rem 1.1rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .posting-card.before .posting-header {
+      background: var(--red-50);
+      color: var(--red-700);
+      border-bottom: 1px solid var(--red-100);
+    }
+
+    .posting-card.after .posting-header {
+      background: var(--teal-50);
+      color: var(--teal-700);
+      border-bottom: 1px solid var(--teal-100);
+    }
+
+    .posting-body {
+      padding: 1.15rem;
+      background: var(--white);
+      font-size: 0.87rem;
+      flex: 1;
+    }
+
+    .posting-body h4 {
+      font-size: 1rem;
+      color: var(--navy-950);
+      margin-bottom: 0.25rem;
+    }
+
+    .posting-meta {
+      font-size: 0.8rem;
+      color: var(--slate-500);
+      margin-bottom: 0.85rem;
+    }
+
+    .posting-body h5 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-800);
+      margin: 0.85rem 0 0.35rem;
+    }
+
+    .posting-body ul {
+      padding-left: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .posting-body li {
+      margin-bottom: 0.25rem;
+    }
+
+    /* ==========================================================================
+       MODULE 3: SKILLS CHECK, BARS SCORER & 30-60-90 PLAN
+       ========================================================================== */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .sub-tab-btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.6rem 1.1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      color: var(--slate-600);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sub-tab-btn.active {
+      background: var(--navy-950);
+      color: var(--white);
+      border-color: var(--navy-950);
+    }
+
+    .sub-panel {
+      display: none;
+    }
+
+    .sub-panel.active {
+      display: block;
+    }
+
+    .expense-scroll {
+      max-height: 330px;
+      overflow: auto;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      margin: 0.75rem 0;
+    }
+
+    .scenario-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-left: 4px solid var(--navy-900);
+      padding: 1rem 1.15rem;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-size: 0.9rem;
+    }
+
+    .bars-row {
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      margin-bottom: 0.9rem;
+      background: var(--white);
+    }
+
+    .bars-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .bars-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--navy-950);
+    }
+
+    .bars-pills {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .bars-pill {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--navy-900);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .bars-pill:hover {
+      border-color: var(--teal-600);
+    }
+
+    .bars-pill.selected {
+      background: var(--teal-600);
+      color: var(--white);
+      border-color: var(--teal-600);
+    }
+
+    .bars-anchors {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.6rem;
+      font-size: 0.79rem;
+      color: var(--slate-600);
+    }
+
+    .anchor-box {
+      background: var(--slate-50);
+      padding: 0.5rem 0.65rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-100);
+    }
+
+    .anchor-box strong {
+      color: var(--navy-900);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .bars-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--navy-950);
+      color: var(--white);
+      padding: 1.15rem 1.35rem;
+      border-radius: var(--radius-md);
+      margin-top: 1rem;
+    }
+
+    .ladder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .ladder-card {
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      background: var(--white);
+      border-top: 4px solid var(--teal-600);
+    }
+
+    .ladder-card.phase-2 { border-top-color: var(--indigo-600); }
+    .ladder-card.phase-3 { border-top-color: var(--navy-900); }
+
+    .ladder-card h4 {
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+      color: var(--navy-950);
+    }
+
+    .ladder-card ul {
+      padding-left: 1.15rem;
+      font-size: 0.86rem;
+      color: var(--navy-800);
+      margin: 0.65rem 0;
+    }
+
+    .ladder-card li {
+      margin-bottom: 0.35rem;
+    }
+
+    .checkin-box {
+      margin-top: 0.75rem;
+      padding: 0.6rem 0.75rem;
+      background: var(--slate-50);
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      color: var(--slate-600);
+    }
+
+    /* ==========================================================================
+       TOAST NOTIFICATION
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 200;
+      background: var(--navy-950);
+      color: var(--white);
+      padding: 0.75rem 1.15rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .site-footer {
+      background: var(--navy-950);
+      color: var(--slate-300);
+      padding: 2.5rem 0;
+      font-size: 0.85rem;
+      border-top: 4px solid var(--teal-600);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1.2fr 1.5fr;
+      }
+    }
+
+    .site-footer h3 {
+      color: var(--white);
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .site-footer a {
+      color: var(--teal-100);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .site-footer a:hover {
+      color: var(--white);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.65rem;
+    }
+
+    .footer-disclaimer {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 0.78rem;
+      color: var(--slate-400);
+    }
+
+    /* ==========================================================================
+       PRINT-ONLY 1-PAGE EXECUTIVE ACTION PLAN
+       ========================================================================== */
+    #print-action-plan {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: letter portrait;
+        margin: 0.45in;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 9.5pt;
+        line-height: 1.35;
+      }
+
+      .site-header,
+      .sticky-toolbar,
+      .context-strip,
+      main,
+      .site-footer,
+      .toast,
+      .chart-tooltip {
+        display: none !important;
+      }
+
+      #print-action-plan {
+        display: block !important;
+      }
+
+      .print-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-bottom: 2px solid #0f172a;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+      }
+
+      .print-header h1 {
+        font-size: 15pt;
+        margin: 0;
+        color: #0f172a;
+      }
+
+      .print-header .print-meta {
+        text-align: right;
+        font-size: 8.5pt;
+        color: #475569;
+      }
+
+      .print-section {
+        margin-bottom: 11px;
+        page-break-inside: avoid;
+      }
+
+      .print-section h2 {
+        font-size: 10.5pt;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #0f766e;
+        border-bottom: 1px solid #cbd5e1;
+        padding-bottom: 3px;
+        margin-bottom: 6px;
+      }
+
+      .print-kpi-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-bottom: 6px;
+      }
+
+      .print-kpi {
+        border: 1px solid #cbd5e1;
+        border-radius: 4px;
+        padding: 6px 8px;
+        background: #f8fafc;
+      }
+
+      .print-kpi small {
+        display: block;
+        font-size: 7.5pt;
+        color: #475569;
+        text-transform: uppercase;
+      }
+
+      .print-kpi strong {
+        font-size: 11.5pt;
+        color: #0f172a;
+      }
+
+      .print-two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .print-three-col {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .print-box {
+        border: 1px solid #e2e8f0;
+        border-radius: 4px;
+        padding: 7px 9px;
+      }
+
+      .print-box ul {
+        padding-left: 14px;
+        margin: 4px 0 0;
+      }
+
+      .print-box li {
+        margin-bottom: 2px;
+      }
+
+      .print-footer {
+        margin-top: 10px;
+        padding-top: 6px;
+        border-top: 1px solid #cbd5e1;
+        font-size: 7.5pt;
+        color: #64748b;
+        display: flex;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="header-brand">
+          <span class="brand-eyebrow">Sussex NJ &bull; Orange NY &bull; Pike PA</span>
+          <h1>Tri-State Skills-First Hiring Lab</h1>
+          <p class="subtitle">
+            Practical hiring cost math, job-posting cleanup, and 30-minute skills testing for employers in Sussex County (NJ), Orange County (NY), and Pike County (PA).
+          </p>
+        </div>
+        <div>
+          <button type="button" class="btn btn-primary" id="btn-print-plan">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+            Print / Save 1-Page Action Plan
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       STICKY NAVIGATION & COUNTY PRESET SWITCHER
+       ======================================================================== -->
+  <div class="sticky-toolbar">
+    <div class="container toolbar-inner">
+      <nav class="module-nav" aria-label="Module Navigation">
+        <a class="nav-pill" href="#module-1">1. Hiring Cost Simulator</a>
+        <a class="nav-pill" href="#module-2">2. Role Overload &amp; Job Ad</a>
+        <a class="nav-pill" href="#module-3">3. 30-Min Skills Check &amp; 90-Day Plan</a>
+      </nav>
+
+      <div class="county-switcher" role="group" aria-label="Tri-State County Presets">
+        <span class="county-label">County Preset:</span>
+        <button type="button" class="county-btn active" data-county="sussex">Sussex, NJ</button>
+        <button type="button" class="county-btn" data-county="orange">Orange, NY</button>
+        <button type="button" class="county-btn" data-county="pike">Pike, PA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIVE COUNTY CONTEXT STRIP -->
+  <div class="context-strip">
+    <div class="container context-strip-inner">
+      <div>
+        <strong id="ctx-county-name">Sussex County, NJ</strong> &mdash;
+        <span id="ctx-county-desc">2027 regional wage floor &amp; pay-transparency baseline active across all modules.</span>
+      </div>
+      <div class="context-badges">
+        <span class="badge badge-slate" id="ctx-min-wage">2027 Min Wage: $16.48/hr</span>
+        <span class="badge badge-teal" id="ctx-pay-law">Pay Range Required: 10+ Employees</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MAIN CONTENT
+       ======================================================================== -->
+  <main class="container">
+
+    <!-- ======================================================================
+         MODULE 1: HIRING COST SIMULATOR
+         ====================================================================== -->
+    <section id="module-1" class="module-section">
+      <div class="section-header">
+        <div class="section-kicker">Module 1 &bull; Financial Decision Model</div>
+        <h2>Hiring Cost Simulator: Wait for a Ready-Made Hire vs. Hire &amp; Train</h2>
+        <p>
+          Compare the true Year-1 cost of holding a seat open for a "ready-made" candidate against hiring a high-potential local candidate faster and training them on a structured 90-day plan.
+        </p>
+      </div>
+
+      <div class="grid-2 sim-layout">
+        <!-- LEFT COLUMN: CONTROLS -->
+        <div class="card">
+          <div class="card-title">
+            <span>Role &amp; Risk Inputs</span>
+            <button type="button" class="btn btn-ghost" id="btn-reset-sim">Reset Defaults</button>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="input-wage">
+              <span>Target Hourly Wage ($/hr)</span>
+              <span id="wage-annual-hint" style="font-weight:500;color:var(--slate-500);">$43,680/yr base</span>
+            </label>
+            <div class="input-row">
+              <input type="range" id="range-wage" min="15" max="45" step="0.50" value="21.00" aria-label="Target hourly wage slider">
+              <input type="number" id="input-wage" class="num-compact" min="7.25" max="100" step="0.25" value="21.00">
+            </div>
+            <div id="min-wage-warning" class="warning-box">
+              Warning: Below the active county's 2027 minimum wage floor.
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="input-headcount">
+              <span>Company Headcount (Total Staff)</span>
+              <span id="headcount-law-tag" class="badge badge-teal">Pay Range Required</span>
+            </label>
+            <input type="number" id="input-headcount" style="width:100%;" min="1" max="5000" step="1" value="18">
+            <p class="control-hint">Used to check NJ (10+ staff) and NY (4+ staff) pay-range posting rules.</p>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Experienced Hire Pay Premium (Wait Path)</span>
+            </div>
+            <div class="segmented" role="group" aria-label="Experienced Hire Pay Premium">
+              <button type="button" class="seg-btn active" data-premium="0">None (0%)</button>
+              <button type="button" class="seg-btn" data-premium="0.10">+10% Premium</button>
+              <button type="button" class="seg-btn" data-premium="0.15">+15% Premium</button>
+            </div>
+            <p class="control-hint">Applies to the Wait path, including employer payroll burden (+20% default).</p>
+          </div>
+
+          <div class="control-group">
+            <label class="toggle-card" for="toggle-turnover">
+              <div class="toggle-card-text">
+                <strong>12-Month Turnover Risk</strong>
+                <span>Overloaded hire quits within 12 months &mdash; triggers a full refill cycle (vacancy + recruiting + ramp + coaching).</span>
+              </div>
+              <span class="switch">
+                <input type="checkbox" id="toggle-turnover">
+                <span class="slider-pill"></span>
+              </span>
+            </label>
+          </div>
+
+          <!-- COLLAPSIBLE ASSUMPTIONS -->
+          <details class="assumptions-panel">
+            <summary>Customize Assumptions (Benchmarks)</summary>
+            <div class="assumptions-grid">
+              <div>
+                <label class="mini-label" for="asm-burden">Employer Payroll Burden (%)</label>
+                <input type="number" id="asm-burden" class="mini-input" min="0" max="60" step="1" value="20">
+              </div>
+              <div>
+                <label class="mini-label" for="asm-recruit">Direct Recruiting Cost ($)</label>
+                <input type="number" id="asm-recruit" class="mini-input" min="0" max="15000" step="100" value="1200">
+              </div>
+              <div>
+                <label class="mini-label" for="asm-days-wait">Days Open &mdash; Wait</label>
+                <input type="number" id="asm-days-wait" class="mini-input" min="1" max="180" step="1" value="64">
+              </div>
+              <div>
+                <label class="mini-label" for="asm-days-train">Days Open &mdash; Hire &amp; Train</label>
+                <input type="number" id="asm-days-train" class="mini-input" min="1" max="180" step="1" value="21">
+              </div>
+              <div>
+                <label class="mini-label" for="asm-spillover">Open-Seat Daily Loss (%)</label>
+                <input type="number" id="asm-spillover" class="mini-input" min="0" max="100" step="5" value="50">
+              </div>
+              <div>
+                <label class="mini-label" for="asm-sup-rate">Supervisor Rate ($/hr, burdened)</label>
+                <input type="number" id="asm-sup-rate" class="mini-input" min="15" max="150" step="1" value="38">
+              </div>
+              <div>
+                <label class="mini-label" for="asm-coach-wait">Coaching Hours &mdash; Wait</label>
+                <input type="number" id="asm-coach-wait" class="mini-input" min="0" max="120" step="1" value="12">
+              </div>
+              <div>
+                <label class="mini-label" for="asm-coach-train">Coaching Hours &mdash; Train</label>
+                <input type="number" id="asm-coach-train" class="mini-input" min="0" max="160" step="1" value="36">
+              </div>
+              <div>
+                <label class="mini-label" for="asm-ramp-wks-wait">Ramp Weeks &mdash; Wait</label>
+                <input type="number" id="asm-ramp-wks-wait" class="mini-input" min="0" max="26" step="1" value="4">
+              </div>
+              <div>
+                <label class="mini-label" for="asm-ramp-gap-wait">Ramp Gap % &mdash; Wait</label>
+                <input type="number" id="asm-ramp-gap-wait" class="mini-input" min="0" max="80" step="5" value="25">
+              </div>
+              <div>
+                <label class="mini-label" for="asm-ramp-wks-train">Ramp Weeks &mdash; Train</label>
+                <input type="number" id="asm-ramp-wks-train" class="mini-input" min="0" max="26" step="1" value="10">
+              </div>
+              <div>
+                <label class="mini-label" for="asm-ramp-gap-train">Ramp Gap % &mdash; Train</label>
+                <input type="number" id="asm-ramp-gap-train" class="mini-input" min="0" max="80" step="5" value="40">
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- RIGHT COLUMN: KPIs, SVG CHART, BREAKDOWN -->
+        <div>
+          <div class="kpi-grid">
+            <div class="kpi-card highlight-amber">
+              <div class="kpi-label">Year-1 Cost: Wait</div>
+              <div class="kpi-value" id="kpi-wait-total">$0</div>
+              <div class="kpi-sub">Ready-made search path</div>
+            </div>
+            <div class="kpi-card highlight-teal">
+              <div class="kpi-label">Year-1 Cost: Hire &amp; Train</div>
+              <div class="kpi-value" id="kpi-train-total">$0</div>
+              <div class="kpi-sub">Skills-first + 90-day ramp</div>
+            </div>
+            <div class="kpi-card" id="kpi-savings-card">
+              <div class="kpi-label">Net Year-1 Advantage</div>
+              <div class="kpi-value" id="kpi-net-savings">$0</div>
+              <div class="kpi-sub" id="kpi-savings-sub">Saved by Hire &amp; Train</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Days to Seated Hire</div>
+              <div class="kpi-value" id="kpi-days-saved">43 days</div>
+              <div class="kpi-sub" id="kpi-days-sub">21 vs. 64 days open</div>
+            </div>
+          </div>
+
+          <!-- CUSTOM RESPONSIVE SVG STACKED BAR CHART -->
+          <div class="chart-wrapper">
+            <div class="card-title" style="margin-bottom:0.65rem;">
+              <span>Year-1 Hiring &amp; Onboarding Cost Breakdown</span>
+              <span style="font-size:0.76rem;font-weight:500;color:var(--slate-500);">Hover or focus any bar segment for exact math</span>
+            </div>
+
+            <div class="chart-legend" id="chart-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background:#d97706;"></span>Open-Seat Vacancy</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#475569;"></span>Direct Recruiting</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#0d9488;"></span>Learning-Curve Ramp</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#4f46e5;"></span>Supervisor Coaching</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#7c3aed;"></span>Experienced Pay Premium</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#dc2626;"></span>12-Mo Turnover Refill</span>
+            </div>
+
+            <svg id="cost-svg-chart" class="svg-chart" viewBox="0 0 700 185" role="img" aria-label="Stacked bar chart comparing Year-1 costs of Wait for Ready-Made Hire versus Hire and Train"></svg>
+          </div>
+
+          <!-- SIDE-BY-SIDE FORMULA TABLE -->
+          <div class="card" style="padding:1.15rem;">
+            <div class="card-title" style="margin-bottom:0.75rem;">
+              <span>Side-by-Side Cost Breakdown</span>
+              <span id="burdened-rate-badge" class="badge badge-slate">Burdened Daily Rate: $201.60</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Cost Component</th>
+                    <th class="num">Wait for Ready-Made</th>
+                    <th class="num">Hire &amp; Train</th>
+                  </tr>
+                </thead>
+                <tbody id="breakdown-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="benchmark-note">
+              <strong>Benchmarks &amp; Planning Disclaimer:</strong> Default assumptions are anchored to the <em>SHRM 2025 Benchmarking Report</em> ($1,200 median direct recruiting cost for non-executive roles), <em>Employ 2026 Hiring Benchmarks</em> (63.5-day average time-to-fill), <em>Indeed Hiring Lab (Jan 2026)</em>, and <em>Harvard Business School / Burning Glass Institute</em> skills-first research. All figures are user-adjustable planning estimates and are not formal accounting or legal advice.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MODULE 2: ROLE OVERLOAD CHECK & BEFORE / AFTER JOB POSTING
+         ====================================================================== -->
+    <section id="module-2" class="module-section">
+      <div class="section-header">
+        <div class="section-kicker">Module 2 &bull; Job Design &amp; Posting Cleanup</div>
+        <h2>Role Overload Check &amp; Before / After Job Posting</h2>
+        <p>
+          Small-business job ads often bundle 5–7 distinct jobs into one entry-level posting. Check the duties you need below to spot hiring friction and generate a clean, skills-first ad.
+        </p>
+      </div>
+
+      <div class="grid-2 equal">
+        <!-- LEFT: INPUTS -->
+        <div class="card">
+          <div class="card-title"><span>Define the Role</span></div>
+
+          <div class="control-group">
+            <label class="control-label" for="input-role-title"><span>Role Title</span></label>
+            <input type="text" id="input-role-title" style="width:100%;" value="Office &amp; Operations Coordinator">
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="range-exp">
+              <span>Years of Experience Currently Required</span>
+              <strong id="exp-val-display">3 years</strong>
+            </label>
+            <input type="range" id="range-exp" min="0" max="5" step="1" value="3" style="width:100%;">
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Select Bundled Duties (8 Recurring Domains)</span>
+              <span id="domains-count-badge" class="badge badge-amber">5 / 8 Selected</span>
+            </div>
+            <div class="domain-grid" id="domain-checkboxes"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT: DIAGNOSTIC PANEL -->
+        <div class="card">
+          <div class="card-title">
+            <span>Live Role Overload Diagnostic</span>
+            <span id="overload-severity-badge" class="badge badge-amber">Stretched (5 / 8)</span>
+          </div>
+
+          <div class="score-meter-wrap">
+            <span style="font-size:0.86rem;font-weight:600;color:var(--slate-600);">Bundled Duties Score</span>
+            <strong id="overload-score-text" style="font-size:1.15rem;">5 / 8 Domains</strong>
+          </div>
+          <div class="meter-bar">
+            <div id="overload-meter-fill" class="meter-fill" style="width:62.5%;background:var(--amber-600);"></div>
+          </div>
+
+          <div class="flags-list" id="friction-flags-list"></div>
+        </div>
+      </div>
+
+      <!-- BEFORE / AFTER JOB POSTING GENERATOR -->
+      <div class="posting-grid">
+        <div class="posting-card before">
+          <div class="posting-header">
+            <span>BEFORE: Typical Overloaded Ad</span>
+            <span class="badge badge-red">Slow to Fill</span>
+          </div>
+          <div class="posting-body" id="posting-before-body"></div>
+        </div>
+
+        <div class="posting-card after">
+          <div class="posting-header">
+            <span>AFTER: Skills-First Ad (Split Day-1 vs. 90-Day)</span>
+            <button type="button" class="btn btn-primary" id="btn-copy-posting" style="padding:0.35rem 0.75rem;font-size:0.8rem;">
+              Copy Improved Job Posting
+            </button>
+          </div>
+          <div class="posting-body" id="posting-after-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MODULE 3: 30-MINUTE SKILLS CHECK & 90-DAY ONBOARDING PLAN
+         ====================================================================== -->
+    <section id="module-3" class="module-section">
+      <div class="section-header">
+        <div class="section-kicker">Module 3 &bull; Practical Testing &amp; Structured Ramp</div>
+        <h2>30-Minute Skills Check &amp; 90-Day Onboarding Plan</h2>
+        <p>
+          Replace guesswork and arbitrary experience filters with a fair, job-relevant 30-minute work sample, a 1–5 scoring guide, and a clear 30–60–90 day training ladder.
+        </p>
+      </div>
+
+      <div class="sub-tabs" role="tablist">
+        <button type="button" class="sub-tab-btn active" data-subtab="work-sample" role="tab" aria-selected="true">1. 30-Min Practical Work Sample</button>
+        <button type="button" class="sub-tab-btn" data-subtab="bars-scorer" role="tab" aria-selected="false">2. 1–5 Scoring Guide (BARS)</button>
+        <button type="button" class="sub-tab-btn" data-subtab="onboarding-ladder" role="tab" aria-selected="false">3. 30–60–90 Day Onboarding Ladder</button>
+      </div>
+
+      <!-- SUB-PANEL 1: WORK SAMPLE -->
+      <div id="subpanel-work-sample" class="sub-panel active">
+        <div class="card" style="margin-bottom:1.25rem;">
+          <div class="card-title">
+            <span>Part A (20 Mins): 15-Row Vendor Expense Cleanup</span>
+            <button type="button" class="btn btn-secondary" id="btn-copy-csv" style="font-size:0.82rem;padding:0.45rem 0.85rem;">
+              Copy 15-Row CSV for Candidate
+            </button>
+          </div>
+          <p style="font-size:0.88rem;color:var(--slate-600);margin-bottom:0.5rem;">
+            <strong>Candidate Prompt:</strong> Clean up this 15-row small-business expense log so it is ready for monthly bookkeeping. Standardize dates (YYYY-MM-DD), flag or remove duplicate invoices, fill missing categories, fix miscategorized items, and correct any sign/amount typos.
+          </p>
+
+          <div class="expense-scroll">
+            <table class="data-table" id="expense-sample-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Date</th>
+                  <th>Vendor</th>
+                  <th>Category</th>
+                  <th class="num">Amount</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody id="expense-tbody"></tbody>
+            </table>
+          </div>
+
+          <details class="assumptions-panel" style="margin-top:0.85rem;">
+            <summary>Hiring Manager Answer Key (6 Built-In Errors to Catch)</summary>
+            <ul style="padding-left:1.25rem;margin-top:0.65rem;font-size:0.85rem;color:var(--navy-800);">
+              <li><strong>Row 2 &amp; Row 7 (Duplicate Invoice):</strong> <em>Tri-State Office Supply — Inv #4419 ($142.50)</em> appears twice. Candidate should flag/remove the duplicate.</li>
+              <li><strong>Row 4 &amp; Row 11 (Inconsistent Date Formats):</strong> <code>01/14/27</code> and <code>Jan 22, 2027</code> break sorting; should be standardized to <code>2027-01-14</code> and <code>2027-01-22</code>.</li>
+              <li><strong>Row 6 (Missing Category):</strong> <em>Pike County Courier</em> has a blank category; should be labeled <code>Shipping &amp; Postage</code>.</li>
+              <li><strong>Row 9 (Miscategorized Utility):</strong> <em>Orange &amp; Rockland Electric ($318.40)</em> is listed under <code>Office Supplies</code>; should be <code>Utilities</code>.</li>
+              <li><strong>Row 12 (Negative Sign Typo):</strong> <em>Sussex IT Support</em> is entered as <code>-$275.00</code> for a regular monthly retainer (not a refund); should be <code>$275.00</code>.</li>
+              <li><strong>Row 14 (Decimal / Total Mismatch):</strong> <em>Valley Coffee &amp; Breakroom</em> says "2 boxes @ $24.00" in Notes but Amount is <code>$480.00</code>; should be <code>$48.00</code>.</li>
+            </ul>
+          </details>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>Part B (10 Mins): 4-Sentence Prioritization Email</span></div>
+          <div class="scenario-box">
+            <p style="margin-bottom:0.6rem;"><strong>Candidate Scenario:</strong> It is 10:15 AM on a Tuesday. Three things hit your desk at once:</p>
+            <ol style="padding-left:1.25rem;margin-bottom:0.75rem;">
+              <li>A key client emailed asking for an updated invoice copy before their <strong>12:00 PM</strong> check run.</li>
+              <li>The main office printer is jamming repeatedly, and the team needs 40 packets printed for a <strong>2:00 PM</strong> mailing.</li>
+              <li>A vendor called to say they cannot release next week's supply order until we send a signed <strong>W-9 form</strong>.</li>
+            </ol>
+            <p><strong>Task:</strong> Write a clear, <strong>4-sentence email</strong> to your supervisor stating the exact order you will tackle these three items, why, and if you need anything from them.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-PANEL 2: BARS SCORER -->
+      <div id="subpanel-bars-scorer" class="sub-panel">
+        <div class="card">
+          <div class="card-title">
+            <span>1–5 Practical Scoring Guide (Behaviorally Anchored Rating Scales)</span>
+          </div>
+
+          <div class="control-group" style="max-width:420px;margin-bottom:1.25rem;">
+            <label class="control-label" for="input-candidate-name"><span>Candidate Name (Optional &mdash; Included in Print Plan)</span></label>
+            <input type="text" id="input-candidate-name" style="width:100%;" placeholder="e.g., Jordan Alvarez">
+          </div>
+
+          <div id="bars-container"></div>
+
+          <div class="bars-summary-bar">
+            <div>
+              <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--slate-400);">Overall Work-Sample Score</div>
+              <div style="font-size:1.5rem;font-weight:800;">
+                <span id="bars-avg-score">4.0</span> / 5.0
+                <span style="font-size:0.95rem;font-weight:500;color:var(--slate-300);margin-left:0.4rem;">(<span id="bars-total-pts">16</span> / 20 pts)</span>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--slate-400);">Hiring Recommendation</div>
+              <div id="bars-recommendation" style="font-size:1.05rem;font-weight:700;color:var(--teal-100);">Strong Hire &mdash; Ready for 90-Day Ramp</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-PANEL 3: 30-60-90 DAY LADDER -->
+      <div id="subpanel-onboarding-ladder" class="sub-panel">
+        <div class="card">
+          <div class="card-title">
+            <span>30–60–90 Day Onboarding Ladder for: <span id="ladder-role-title" style="color:var(--teal-700);">Office &amp; Operations Coordinator</span></span>
+          </div>
+          <p style="font-size:0.88rem;color:var(--slate-600);margin-bottom:1.15rem;">
+            Automatically synced with your selected Day-1 Must-Haves and 90-Day Training duties from Module 2.
+          </p>
+          <div class="ladder-grid" id="ladder-grid-container"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       FOOTER & AI TRANSPARENCY DISCLOSURE
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Tri-State Skills-First Hiring Lab</h3>
+          <p>
+            Created by <strong>Cody Steffen</strong> &middot; BS in Business Administration (Minor in I/O Psychology) &middot; Google Data Analytics Certificate.
+          </p>
+          <div class="footer-links">
+            <a href="https://github.com/codysteffen-sys/tri-state-hiring-lab" target="_blank" rel="noopener noreferrer">Source Repository (GitHub)</a>
+            <a href="https://github.com/codysteffen-sys" target="_blank" rel="noopener noreferrer">GitHub Profile (@codysteffen-sys)</a>
+          </div>
+        </div>
+
+        <div>
+          <h3>AI Collaboration &amp; Transparency</h3>
+          <p>
+            Developed through a human-directed collaboration with Google Gemini. Cody Steffen defined the Tri-State workforce problem, selected SHRM/Employ benchmarks, set the financial modeling assumptions, and designed the I/O psychology work-sample criteria; Google Gemini assisted with front-end HTML/CSS/JavaScript engineering and layout.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer">
+        All dollar figures use user-adjustable estimates for planning purposes and are not formal accounting or legal advice. Regional minimum wage and pay-transparency notes reflect 2027 planning baselines for Sussex County (NJ), Orange County (NY), and Pike County (PA).
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       PRINT-ONLY 1-PAGE EXECUTIVE ACTION PLAN
+       ======================================================================== -->
+  <div id="print-action-plan" aria-hidden="true"></div>
+
+  <!-- FLOATING SVG TOOLTIP & COPY TOAST -->
+  <div id="chart-tooltip" class="chart-tooltip" role="tooltip"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite">Copied to clipboard!</div>
+
+  <!-- ========================================================================
+       APPLICATION LOGIC (Pure Vanilla ES6 JavaScript)
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         1. REGIONAL PRESETS & STATIC DATA
+         ---------------------------------------------------------------------- */
+      const COUNTIES = {
+        sussex: {
+          key: "sussex",
+          name: "Sussex County, NJ",
+          shortName: "Sussex, NJ",
+          minWage2027: 16.48,
+          defaultWage: 21.00,
+          payLawThreshold: 10,
+          payLawLabel: "Pay Range Required: 10+ Employees",
+          payLawDetail: "NJ requires pay range & benefits in job postings for employers with 10+ employees."
+        },
+        orange: {
+          key: "orange",
+          name: "Orange County, NY",
+          shortName: "Orange, NY",
+          minWage2027: 16.00,
+          defaultWage: 22.00,
+          payLawThreshold: 4,
+          payLawLabel: "Pay Range Required: 4+ Employees",
+          payLawDetail: "NY requires a good-faith hourly/salary pay range in postings for employers with 4+ employees."
+        },
+        pike: {
+          key: "pike",
+          name: "Pike County, PA",
+          shortName: "Pike, PA",
+          minWage2027: 7.25,
+          defaultWage: 19.50,
+          payLawThreshold: null,
+          payLawLabel: "No Statewide Pay-Posting Mandate",
+          payLawDetail: "PA has no statewide pay-range posting mandate, though posting a clear range boosts qualified local applicants."
+        }
+      };
+
+      const DOMAINS = [
+        { id: "frontdesk", label: "Front Desk, Phones & Client Intake", day1: true, desc: "Greet visitors, answer main phone lines, and log client inquiries accurately." },
+        { id: "data", label: "Data Entry, Cleanup & Spreadsheets", day1: true, desc: "Maintain clean spreadsheets, update CRM/vendor logs, and catch entry errors." },
+        { id: "scheduling", label: "Calendar, Scheduling & Dispatch", day1: true, desc: "Coordinate team calendars, confirm appointments, and route service requests." },
+        { id: "bookkeeping", label: "Bookkeeping, Invoicing & A/P–A/R", day1: false, desc: "Process routine invoices, track vendor bills, and reconcile monthly statements." },
+        { id: "inventory", label: "Vendor Orders & Inventory Tracking", day1: false, desc: "Reorder office/shop supplies, compare vendor quotes, and verify deliveries." },
+        { id: "compliance", label: "Compliance, Filing & Quality Audits", day1: false, desc: "Maintain digital filing systems, W-9s, certificates, and monthly audit checklists." },
+        { id: "payroll", label: "Payroll & Basic HR Paperwork", day1: false, desc: "Verify timesheets, organize onboarding forms, and assist with payroll prep." },
+        { id: "officeit", label: "Office IT, Website & Social Media", day1: false, desc: "Troubleshoot basic printer/software issues and post routine company updates." }
+      ];
+
+      const EXPENSE_ROWS = [
+        { id: 1, date: "2027-01-04", vendor: "Sussex Valley Disposal", cat: "Utilities", amount: "$115.00", notes: "Monthly trash pickup" },
+        { id: 2, date: "2027-01-06", vendor: "Tri-State Office Supply", cat: "Office Supplies", amount: "$142.50", notes: "Inv #4419 — Copy paper & toner" },
+        { id: 3, date: "2027-01-09", vendor: "Newton Print & Mail", cat: "Shipping & Postage", amount: "$89.20", notes: "Client packet postage" },
+        { id: 4, date: "01/14/27", vendor: "Milford Hardware Co.", cat: "Facility Maintenance", amount: "$64.80", notes: "Door latch & bulbs" },
+        { id: 5, date: "2027-01-15", vendor: "Hudson Cloud Software", cat: "Software", amount: "$199.00", notes: "Monthly CRM seats" },
+        { id: 6, date: "2027-01-16", vendor: "Pike County Courier", cat: "", amount: "$45.00", notes: "Overnight contract delivery" },
+        { id: 7, date: "2027-01-06", vendor: "Tri-State Office Supply", cat: "Office Supplies", amount: "$142.50", notes: "Inv #4419 — Copy paper & toner" },
+        { id: 8, date: "2027-01-18", vendor: "Goshen Janitorial LLC", cat: "Facility Maintenance", amount: "$260.00", notes: "Bi-weekly office cleaning" },
+        { id: 9, date: "2027-01-19", vendor: "Orange & Rockland Electric", cat: "Office Supplies", amount: "$318.40", notes: "January electric bill" },
+        { id: 10, date: "2027-01-20", vendor: "Delaware River Water", cat: "Utilities", amount: "$52.00", notes: "Water cooler refill" },
+        { id: 11, date: "Jan 22, 2027", vendor: "High Point Insurance", cat: "Insurance", amount: "$410.00", notes: "General liability monthly" },
+        { id: 12, date: "2027-01-24", vendor: "Sussex IT Support", cat: "IT & Software", amount: "-$275.00", notes: "Monthly helpdesk retainer" },
+        { id: 13, date: "2027-01-26", vendor: "Port Jervis Signs", cat: "Marketing", amount: "$135.00", notes: "Lobby hours decal" },
+        { id: 14, date: "2027-01-28", vendor: "Valley Coffee & Breakroom", cat: "Office Supplies", amount: "$480.00", notes: "2 boxes @ $24.00" },
+        { id: 15, date: "2027-01-30", vendor: "Tri-State Telecom", cat: "Utilities", amount: "$168.00", notes: "Office phone & fiber internet" }
+      ];
+
+      const BARS_COMPETENCIES = [
+        {
+          id: "accuracy",
+          title: "Data Accuracy & Error Detection",
+          a1: "Catches 0–2 errors; leaves duplicate invoice or major math error unflagged.",
+          a3: "Catches 4–5 errors; standardizes dates and flags duplicate & sign issues.",
+          a5: "Catches all 6 errors cleanly and leaves brief, clear notes on every fix."
+        },
+        {
+          id: "priority",
+          title: "Practical Prioritization & Judgment",
+          a1: "Tackles tasks in random order; misses the 12:00 PM client deadline.",
+          a3: "Handles noon invoice first, then 2 PM mailing, then W-9 follow-up.",
+          a5: "Sequences all 3 logically, protects client cash flow, and flags backup plan for printer."
+        },
+        {
+          id: "writing",
+          title: "Clear Written Communication",
+          a1: "Unclear, overly long (>6 sentences), or leaves supervisor guessing next steps.",
+          a3: "Concise 4-sentence email with clear order of actions and polite tone.",
+          a5: "Crisp, executive-ready 4 sentences with exact times and clear supervisor ask."
+        },
+        {
+          id: "process",
+          title: "Process Consistency & Follow-Through",
+          a1: "Inconsistent formatting; skips instructions or leaves blank cells.",
+          a3: "Follows YYYY-MM-DD and category rules consistently across rows.",
+          a5: "Applies uniform formatting throughout and suggests a quick check to prevent repeats."
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. APPLICATION STATE
+         ---------------------------------------------------------------------- */
+      const state = {
+        county: "sussex",
+        wage: 21.00,
+        headcount: 18,
+        expPremium: 0,
+        turnoverRisk: false,
+        assumptions: {
+          burdenPct: 20,
+          recruitCost: 1200,
+          daysWait: 64,
+          daysTrain: 21,
+          spilloverPct: 50,
+          supRate: 38,
+          coachWait: 12,
+          coachTrain: 36,
+          rampWksWait: 4,
+          rampGapWait: 25,
+          rampWksTrain: 10,
+          rampGapTrain: 40
+        },
+        roleTitle: "Office & Operations Coordinator",
+        expRequired: 3,
+        selectedDomains: new Set(["frontdesk", "data", "scheduling", "bookkeeping", "inventory"]),
+        candidateName: "",
+        barsScores: { accuracy: 4, priority: 4, writing: 4, process: 4 }
+      };
+
+      /* ----------------------------------------------------------------------
+         3. UTILITIES
+         ---------------------------------------------------------------------- */
+      const fmtCurrency = (val) => {
+        const rounded = Math.round(val);
+        return (rounded < 0 ? "-$" : "$") + Math.abs(rounded).toLocaleString("en-US");
+      };
+
+      const fmtHourly = (val) => "$" + Number(val).toFixed(2);
+
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => toast.classList.remove("show"), 2400);
+      }
+
+      function copyTextToClipboard(text, successMsg) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+
+        if (ok) {
+          showToast(successMsg);
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => showToast("Copy failed — please select and copy manually."));
+        } else {
+          showToast("Copy failed — please select and copy manually.");
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         4. MODULE 1: FINANCIAL MODEL & SVG CHART
+         ---------------------------------------------------------------------- */
+      function calculateModel() {
+        const a = state.assumptions;
+        const burdenMult = 1 + (a.burdenPct / 100);
+        const burdenedHourly = state.wage * burdenMult;
+        const burdenedDaily = burdenedHourly * 8;
+        const burdenedWeekly = burdenedHourly * 40;
+        const spillMult = a.spilloverPct / 100;
+
+        // Wait for Ready-Made Hire
+        const waitVacancy = a.daysWait * burdenedDaily * spillMult;
+        const waitRecruit = a.recruitCost;
+        const waitRamp = a.rampWksWait * burdenedWeekly * (a.rampGapWait / 100);
+        const waitCoach = a.coachWait * a.supRate;
+        const waitPremium = state.expPremium > 0 ? (state.wage * state.expPremium * 2080 * burdenMult) : 0;
+        const waitRefill = state.turnoverRisk ? (waitVacancy + waitRecruit + waitRamp + waitCoach) : 0;
+        const waitTotal = waitVacancy + waitRecruit + waitRamp + waitCoach + waitPremium + waitRefill;
+
+        // Hire & Train
+        const trainVacancy = a.daysTrain * burdenedDaily * spillMult;
+        const trainRecruit = a.recruitCost;
+        const trainRamp = a.rampWksTrain * burdenedWeekly * (a.rampGapTrain / 100);
+        const trainCoach = a.coachTrain * a.supRate;
+        const trainPremium = 0;
+        const trainRefill = 0;
+        const trainTotal = trainVacancy + trainRecruit + trainRamp + trainCoach;
+
+        return {
+          burdenedHourly,
+          burdenedDaily,
+          burdenedWeekly,
+          wait: {
+            vacancy: waitVacancy,
+            recruit: waitRecruit,
+            ramp: waitRamp,
+            coach: waitCoach,
+            premium: waitPremium,
+            refill: waitRefill,
+            total: waitTotal
+          },
+          train: {
+            vacancy: trainVacancy,
+            recruit: trainRecruit,
+            ramp: trainRamp,
+            coach: trainCoach,
+            premium: trainPremium,
+            refill: trainRefill,
+            total: trainTotal
+          },
+          netSavings: waitTotal - trainTotal,
+          daysSaved: a.daysWait - a.daysTrain
+        };
+      }
+
+      function renderSimulator() {
+        const m = calculateModel();
+        const a = state.assumptions;
+        const county = COUNTIES[state.county];
+
+        // Wage hints & min-wage warning
+        document.getElementById("wage-annual-hint").textContent = fmtCurrency(state.wage * 2080) + "/yr base";
+        const minWarn = document.getElementById("min-wage-warning");
+        if (state.wage < county.minWage2027) {
+          minWarn.textContent = `Warning: ${fmtHourly(state.wage)}/hr is below ${county.name}'s 2027 minimum wage floor (${fmtHourly(county.minWage2027)}/hr).`;
+          minWarn.classList.add("visible");
+        } else {
+          minWarn.classList.remove("visible");
+        }
+
+        // Headcount pay-law badge
+        const lawTag = document.getElementById("headcount-law-tag");
+        if (county.payLawThreshold === null) {
+          lawTag.textContent = "No PA Mandate";
+          lawTag.className = "badge badge-slate";
+        } else if (state.headcount >= county.payLawThreshold) {
+          lawTag.textContent = `Pay Range Required (${county.payLawThreshold}+)`;
+          lawTag.className = "badge badge-teal";
+        } else {
+          lawTag.textContent = `Exempt (<${county.payLawThreshold} Staff)`;
+          lawTag.className = "badge badge-slate";
+        }
+
+        // KPI Cards
+        document.getElementById("kpi-wait-total").textContent = fmtCurrency(m.wait.total);
+        document.getElementById("kpi-train-total").textContent = fmtCurrency(m.train.total);
+
+        const savCard = document.getElementById("kpi-savings-card");
+        const savVal = document.getElementById("kpi-net-savings");
+        const savSub = document.getElementById("kpi-savings-sub");
+        if (m.netSavings >= 0) {
+          savCard.className = "kpi-card highlight-teal";
+          savVal.textContent = fmtCurrency(m.netSavings);
+          savSub.textContent = "Saved by Hire & Train";
+        } else {
+          savCard.className = "kpi-card highlight-amber";
+          savVal.textContent = fmtCurrency(Math.abs(m.netSavings));
+          savSub.textContent = "Lower on Wait Path";
+        }
+
+        document.getElementById("kpi-days-saved").textContent = (m.daysSaved >= 0 ? m.daysSaved : Math.abs(m.daysSaved)) + " days";
+        document.getElementById("kpi-days-sub").textContent = `${a.daysTrain} vs. ${a.daysWait} days open`;
+        document.getElementById("burdened-rate-badge").textContent = `Burdened Daily Rate: ${fmtHourly(m.burdenedDaily)}`;
+
+        // Render SVG Stacked Bar Chart
+        renderSVGChart(m);
+
+        // Render Side-by-Side Table
+        const rows = [
+          { label: "Open-Seat Vacancy Loss", w: m.wait.vacancy, t: m.train.vacancy },
+          { label: "Direct Recruiting Cost (SHRM Baseline)", w: m.wait.recruit, t: m.train.recruit },
+          { label: "Learning-Curve Ramp Cost", w: m.wait.ramp, t: m.train.ramp },
+          { label: "Supervisor Coaching Time", w: m.wait.coach, t: m.train.coach },
+          { label: `Experienced Pay Premium (+${Math.round(state.expPremium * 100)}% w/ burden)`, w: m.wait.premium, t: m.train.premium },
+          { label: "12-Month Turnover Refill Cycle", w: m.wait.refill, t: m.train.refill }
+        ];
+
+        const tbody = document.getElementById("breakdown-tbody");
+        tbody.innerHTML = rows.map(r => `
+          <tr>
+            <td>${r.label}</td>
+            <td class="num">${fmtCurrency(r.w)}</td>
+            <td class="num">${fmtCurrency(r.t)}</td>
+          </tr>
+        `).join("") + `
+          <tr class="total-row">
+            <td>Total Year-1 Hiring &amp; Onboarding Cost</td>
+            <td class="num">${fmtCurrency(m.wait.total)}</td>
+            <td class="num">${fmtCurrency(m.train.total)}</td>
+          </tr>
+        `;
+      }
+
+      function renderSVGChart(m) {
+        const svg = document.getElementById("cost-svg-chart");
+        const a = state.assumptions;
+        const maxVal = Math.max(m.wait.total, m.train.total, 1000) * 1.16;
+
+        const barLeft = 10;
+        const barMaxW = 580;
+        const barH = 38;
+
+        const waitSegs = [
+          {
+            name: "Open-Seat Vacancy Loss (Wait)",
+            val: m.wait.vacancy,
+            color: "#d97706",
+            formula: `${a.daysWait} open days × ${fmtHourly(m.burdenedDaily)} burdened daily rate × ${a.spilloverPct}% spillover = ${fmtCurrency(m.wait.vacancy)}`
+          },
+          {
+            name: "Direct Recruiting Cost (Wait)",
+            val: m.wait.recruit,
+            color: "#475569",
+            formula: `Baseline direct recruiting spend (SHRM 2025 median) = ${fmtCurrency(m.wait.recruit)}`
+          },
+          {
+            name: "Learning-Curve Ramp Cost (Wait)",
+            val: m.wait.ramp,
+            color: "#0d9488",
+            formula: `${a.rampWksWait} ramp wks × ${fmtHourly(m.burdenedWeekly)} burdened wkly × ${a.rampGapWait}% gap = ${fmtCurrency(m.wait.ramp)}`
+          },
+          {
+            name: "Supervisor Coaching Time (Wait)",
+            val: m.wait.coach,
+            color: "#4f46e5",
+            formula: `${a.coachWait} coaching hrs × ${fmtHourly(a.supRate)}/hr supervisor rate = ${fmtCurrency(m.wait.coach)}`
+          },
+          {
+            name: "Experienced Pay Premium (Annualized)",
+            val: m.wait.premium,
+            color: "#7c3aed",
+            formula: `${Math.round(state.expPremium * 100)}% premium × ${fmtHourly(state.wage)}/hr × 2,080 hrs × (1 + ${a.burdenPct}% burden) = ${fmtCurrency(m.wait.premium)}`
+          },
+          {
+            name: "12-Month Turnover Refill Cycle",
+            val: m.wait.refill,
+            color: "#dc2626",
+            formula: `Full refill cycle (vacancy + recruiting + ramp + coaching) if overloaded hire quits = ${fmtCurrency(m.wait.refill)}`
+          }
+        ];
+
+        const trainSegs = [
+          {
+            name: "Open-Seat Vacancy Loss (Hire & Train)",
+            val: m.train.vacancy,
+            color: "#d97706",
+            formula: `${a.daysTrain} open days × ${fmtHourly(m.burdenedDaily)} burdened daily rate × ${a.spilloverPct}% spillover = ${fmtCurrency(m.train.vacancy)}`
+          },
+          {
+            name: "Direct Recruiting Cost (Hire & Train)",
+            val: m.train.recruit,
+            color: "#475569",
+            formula: `Baseline direct recruiting spend (SHRM 2025 median) = ${fmtCurrency(m.train.recruit)}`
+          },
+          {
+            name: "Learning-Curve Ramp Cost (Hire & Train)",
+            val: m.train.ramp,
+            color: "#0d9488",
+            formula: `${a.rampWksTrain} ramp wks × ${fmtHourly(m.burdenedWeekly)} burdened wkly × ${a.rampGapTrain}% gap = ${fmtCurrency(m.train.ramp)}`
+          },
+          {
+            name: "Supervisor Coaching Time (Hire & Train)",
+            val: m.train.coach,
+            color: "#4f46e5",
+            formula: `${a.coachTrain} coaching hrs × ${fmtHourly(a.supRate)}/hr supervisor rate = ${fmtCurrency(m.train.coach)}`
+          }
+        ];
+
+        const buildBar = (label, segs, total, yLabel, yBar) => {
+          let x = barLeft;
+          let html = `<text x="${barLeft}" y="${yLabel}" font-size="13" font-weight="700" fill="#0f172a">${label}</text>`;
+          html += `<rect x="${barLeft}" y="${yBar}" width="${barMaxW}" height="${barH}" rx="6" fill="#f1f5f9"></rect>`;
+
+          segs.forEach((s) => {
+            if (s.val <= 0) return;
+            const w = Math.max(2, (s.val / maxVal) * barMaxW);
+            const safeFormula = s.formula.replace(/"/g, "&quot;");
+            const safeName = s.name.replace(/"/g, "&quot;");
+            html += `<rect class="svg-segment" tabindex="0" x="${x.toFixed(1)}" y="${yBar}" width="${w.toFixed(1)}" height="${barH}" fill="${s.color}" data-name="${safeName}" data-amount="${fmtCurrency(s.val)}" data-formula="${safeFormula}"></rect>`;
+            x += w;
+          });
+
+          html += `<text x="${(x + 10).toFixed(1)}" y="${yBar + 24}" font-size="14" font-weight="800" fill="#0f172a">${fmtCurrency(total)}</text>`;
+          return html;
+        };
+
+        svg.innerHTML =
+          buildBar("Wait for Ready-Made Hire", waitSegs, m.wait.total, 20, 30) +
+          buildBar("Hire & Train (Skills-First)", trainSegs, m.train.total, 108, 118);
+
+        // Attach tooltip handlers
+        const tooltip = document.getElementById("chart-tooltip");
+        svg.querySelectorAll(".svg-segment").forEach((el) => {
+          const show = (evt) => {
+            tooltip.innerHTML = `
+              <strong>${el.dataset.name}</strong>
+              <div class="tt-amount">${el.dataset.amount}</div>
+              <div class="tt-formula">${el.dataset.formula}</div>
+            `;
+            tooltip.classList.add("visible");
+            positionTooltip(evt, el);
+          };
+          const move = (evt) => positionTooltip(evt, el);
+          const hide = () => tooltip.classList.remove("visible");
+
+          el.addEventListener("mouseenter", show);
+          el.addEventListener("mousemove", move);
+          el.addEventListener("mouseleave", hide);
+          el.addEventListener("focus", show);
+          el.addEventListener("blur", hide);
+        });
+      }
+
+      function positionTooltip(evt, el) {
+        const tooltip = document.getElementById("chart-tooltip");
+        let x, y;
+        if (evt.clientX !== undefined && evt.clientY !== undefined && (evt.clientX !== 0 || evt.clientY !== 0)) {
+          x = evt.clientX + 14;
+          y = evt.clientY - 12;
+        } else {
+          const rect = el.getBoundingClientRect();
+          x = rect.left + rect.width / 2;
+          y = rect.top - 10;
+        }
+        const maxW = window.innerWidth - 310;
+        tooltip.style.left = Math.max(12, Math.min(x, maxW)) + "px";
+        tooltip.style.top = Math.max(12, y - tooltip.offsetHeight - 8) + "px";
+      }
+
+      /* ----------------------------------------------------------------------
+         5. MODULE 2: ROLE OVERLOAD & JOB POSTING GENERATOR
+         ---------------------------------------------------------------------- */
+      function initDomainsUI() {
+        const container = document.getElementById("domain-checkboxes");
+        container.innerHTML = DOMAINS.map((d) => {
+          const checked = state.selectedDomains.has(d.id);
+          return `
+            <label class="domain-item ${checked ? "checked" : ""}" data-domain="${d.id}">
+              <input type="checkbox" value="${d.id}" ${checked ? "checked" : ""}>
+              <span>${d.label}</span>
+            </label>
+          `;
+        }).join("");
+
+        container.querySelectorAll("input[type='checkbox']").forEach((cb) => {
+          cb.addEventListener("change", (e) => {
+            const id = e.target.value;
+            if (e.target.checked) {
+              state.selectedDomains.add(id);
+            } else {
+              state.selectedDomains.delete(id);
+            }
+            e.target.closest(".domain-item").classList.toggle("checked", e.target.checked);
+            renderRoleOverload();
+            renderOnboardingLadder();
+          });
+        });
+      }
+
+      function getSplitDuties() {
+        const selected = DOMAINS.filter((d) => state.selectedDomains.has(d.id));
+        const day1 = [];
+        const day90 = [];
+        selected.forEach((d) => {
+          if (d.day1 && day1.length < 3) {
+            day1.push(d);
+          } else {
+            day90.push(d);
+          }
+        });
+        // Guarantee at least 1 Day-1 duty if any selected
+        if (day1.length === 0 && day90.length > 0) {
+          day1.push(day90.shift());
+        }
+        return { selected, day1, day90 };
+      }
+
+      function renderRoleOverload() {
+        const count = state.selectedDomains.size;
+        const county = COUNTIES[state.county];
+        const title = state.roleTitle.trim() || "Office & Operations Coordinator";
+
+        document.getElementById("exp-val-display").textContent = state.expRequired + (state.expRequired === 1 ? " year" : " years");
+        document.getElementById("domains-count-badge").textContent = `${count} / 8 Selected`;
+        document.getElementById("overload-score-text").textContent = `${count} / 8 Domains`;
+
+        const sevBadge = document.getElementById("overload-severity-badge");
+        const meterFill = document.getElementById("overload-meter-fill");
+        meterFill.style.width = ((count / 8) * 100) + "%";
+
+        let severityText = "Focused";
+        if (count <= 3) {
+          severityText = `Focused (${count} / 8)`;
+          sevBadge.className = "badge badge-teal";
+          meterFill.style.background = "var(--teal-600)";
+        } else if (count <= 5) {
+          severityText = `Stretched (${count} / 8)`;
+          sevBadge.className = "badge badge-amber";
+          meterFill.style.background = "var(--amber-600)";
+        } else {
+          severityText = `Overloaded (${count} / 8)`;
+          sevBadge.className = "badge badge-red";
+          meterFill.style.background = "var(--red-600)";
+        }
+        sevBadge.textContent = severityText;
+
+        // Dynamic Friction Flags
+        const expFlag = state.expRequired >= 2 && state.wage <= (county.defaultWage + 4);
+        const payGapFlag = count >= 4 && state.wage < (county.defaultWage + (count - 3) * 1.5);
+        const turnoverFlag = count >= 5;
+        const payLawRequired = county.payLawThreshold !== null && state.headcount >= county.payLawThreshold;
+
+        const flagsHTML = `
+          <div class="flag-item ${expFlag ? "active-warn" : "active-ok"}">
+            <div class="flag-header">
+              <span>Experience Gap Opportunity</span>
+              <span class="badge ${expFlag ? "badge-amber" : "badge-teal"}">${expFlag ? "Triggered" : "Clear"}</span>
+            </div>
+            <div>${expFlag
+              ? `Requiring ${state.expRequired}+ years at ${fmtHourly(state.wage)}/hr screens out trainable local talent. Replace with a 30-min skills check.`
+              : "Experience requirement is aligned with a trainable, skills-first pipeline."}</div>
+          </div>
+
+          <div class="flag-item ${payGapFlag ? "active-danger" : "active-ok"}">
+            <div class="flag-header">
+              <span>Pay vs. Workload Gap</span>
+              <span class="badge ${payGapFlag ? "badge-red" : "badge-teal"}">${payGapFlag ? "Triggered" : "Balanced"}</span>
+            </div>
+            <div>${payGapFlag
+              ? `Bundling ${count} domains at ${fmtHourly(state.wage)}/hr in ${county.shortName} signals an underpriced hybrid role.`
+              : "Target wage is reasonably aligned with the selected scope of duties."}</div>
+          </div>
+
+          <div class="flag-item ${turnoverFlag ? "active-danger" : "active-ok"}">
+            <div class="flag-header">
+              <span>High-Turnover / Low-Growth Role</span>
+              <span class="badge ${turnoverFlag ? "badge-red" : "badge-teal"}">${turnoverFlag ? "High Risk" : "Manageable"}</span>
+            </div>
+            <div>${turnoverFlag
+              ? "5+ bundled domains drive early burnout and 12-month turnover. Split into Day-1 Must-Haves vs. 90-Day Training."
+              : "Scope is focused enough for a sustainable 90-day onboarding ramp."}</div>
+          </div>
+
+          <div class="flag-item ${payLawRequired ? "active-warn" : "active-ok"}">
+            <div class="flag-header">
+              <span>Local Pay-Law Check (${county.shortName})</span>
+              <span class="badge ${payLawRequired ? "badge-amber" : "badge-slate"}">${payLawRequired ? "Action Needed" : "Best Practice"}</span>
+            </div>
+            <div>${county.payLawDetail}</div>
+          </div>
+        `;
+        document.getElementById("friction-flags-list").innerHTML = flagsHTML;
+
+        // Before / After Postings
+        const { selected, day1, day90 } = getSplitDuties();
+        const lowRange = Math.max(county.minWage2027, state.wage);
+        const highRange = lowRange + 2.50;
+        const payRangeStr = `${fmtHourly(lowRange)} – ${fmtHourly(highRange)}/hr`;
+
+        const beforeList = selected.length
+          ? selected.map((d) => `<li>${d.label}: ${d.desc}</li>`).join("")
+          : "<li>Select at least one duty above to preview.</li>";
+
+        document.getElementById("posting-before-body").innerHTML = `
+          <h4>${escapeHtml(title)}</h4>
+          <div class="posting-meta">${county.name} &bull; Full-Time &bull; Pay: "Competitive / DOE"</div>
+          <p>We are seeking a self-starter who can hit the ground running on Day 1 and manage all office operations independently.</p>
+          <h5>Required Qualifications:</h5>
+          <ul>
+            <li>Minimum <strong>${state.expRequired}+ years</strong> of direct office/operations experience required.</li>
+            <li>Must already be proficient in all duties listed below with minimal supervision.</li>
+          </ul>
+          <h5>All Responsibilities (Expected Immediately):</h5>
+          <ul>${beforeList}</ul>
+        `;
+
+        const day1List = day1.length
+          ? day1.map((d) => `<li><strong>${d.label}:</strong> ${d.desc}</li>`).join("")
+          : "<li>Core office communication and basic spreadsheet accuracy.</li>";
+
+        const day90List = day90.length
+          ? day90.map((d) => `<li><strong>${d.label}:</strong> ${d.desc}</li>`).join("")
+          : "<li>Cross-training on secondary office workflows and process improvements.</li>";
+
+        document.getElementById("posting-after-body").innerHTML = `
+          <h4>${escapeHtml(title)}</h4>
+          <div class="posting-meta">${county.name} &bull; Full-Time &bull; <strong>Pay Range: ${payRangeStr}</strong></div>
+          <p>Join our local team in a structured, trainable role. We hire for reliability, accuracy, and problem-solving—not arbitrary years-of-experience checklists.</p>
+          <h5>Day-1 Must-Haves (What You Bring):</h5>
+          <ul>${day1List}</ul>
+          <h5>First 90 Days (We Will Train You):</h5>
+          <ul>${day90List}</ul>
+          <h5>How We Hire:</h5>
+          <p>Instead of multiple vague interviews, finalists complete a practical <strong>30-minute skills check</strong> (spreadsheet cleanup + short prioritization email) so you can show what you can do.</p>
+        `;
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (ch) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[ch]));
+      }
+
+      function getPlainTextAfterPosting() {
+        const county = COUNTIES[state.county];
+        const title = state.roleTitle.trim() || "Office & Operations Coordinator";
+        const { day1, day90 } = getSplitDuties();
+        const lowRange = Math.max(county.minWage2027, state.wage);
+        const highRange = lowRange + 2.50;
+
+        let text = `${title}\nLocation: ${county.name} | Full-Time | Pay Range: ${fmtHourly(lowRange)} - ${fmtHourly(highRange)}/hr\n\n`;
+        text += `Join our local team in a structured, trainable role. We hire for reliability, accuracy, and problem-solving—not arbitrary years-of-experience checklists.\n\n`;
+        text += `DAY-1 MUST-HAVES (What You Bring):\n`;
+        day1.forEach((d) => { text += `- ${d.label}: ${d.desc}\n`; });
+        text += `\nFIRST 90 DAYS (We Will Train You):\n`;
+        (day90.length ? day90 : [{ label: "Cross-Training", desc: "Secondary office workflows and process improvements." }]).forEach((d) => {
+          text += `- ${d.label}: ${d.desc}\n`;
+        });
+        text += `\nHOW WE HIRE:\nFinalists complete a practical 30-minute skills check (15-row expense cleanup + 4-sentence prioritization email) so you can show what you can do.`;
+        return text;
+      }
+
+      /* ----------------------------------------------------------------------
+         6. MODULE 3: WORK SAMPLE, BARS SCORER & 30-60-90 LADDER
+         ---------------------------------------------------------------------- */
+      function initExpenseTable() {
+        const tbody = document.getElementById("expense-tbody");
+        tbody.innerHTML = EXPENSE_ROWS.map((r) => `
+          <tr>
+            <td>${r.id}</td>
+            <td style="font-family:var(--font-mono);font-size:0.82rem;">${r.date}</td>
+            <td>${r.vendor}</td>
+            <td>${r.cat || '<span style="color:var(--slate-400);font-style:italic;">(blank)</span>'}</td>
+            <td class="num" style="font-family:var(--font-mono);">${r.amount}</td>
+            <td>${r.notes}</td>
+          </tr>
+        `).join("");
+      }
+
+      function initBarsScorer() {
+        const container = document.getElementById("bars-container");
+        container.innerHTML = BARS_COMPETENCIES.map((c) => {
+          const cur = state.barsScores[c.id];
+          const pills = [1, 2, 3, 4, 5].map((n) => `
+            <button type="button" class="bars-pill ${cur === n ? "selected" : ""}" data-comp="${c.id}" data-score="${n}" aria-label="Score ${n} for ${c.title}">${n}</button>
+          `).join("");
+
+          return `
+            <div class="bars-row">
+              <div class="bars-top">
+                <div class="bars-title">${c.title}</div>
+                <div class="bars-pills">${pills}</div>
+              </div>
+              <div class="bars-anchors">
+                <div class="anchor-box"><strong>1 — Needs Heavy Rework</strong>${c.a1}</div>
+                <div class="anchor-box"><strong>3 — Job-Ready Baseline</strong>${c.a3}</div>
+                <div class="anchor-box"><strong>5 — Strong Independent Execution</strong>${c.a5}</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        container.querySelectorAll(".bars-pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const comp = btn.dataset.comp;
+            const score = Number(btn.dataset.score);
+            state.barsScores[comp] = score;
+            btn.parentElement.querySelectorAll(".bars-pill").forEach((p) => p.classList.remove("selected"));
+            btn.classList.add("selected");
+            updateBarsSummary();
+          });
+        });
+
+        updateBarsSummary();
+      }
+
+      function getBarsSummary() {
+        const vals = Object.values(state.barsScores);
+        const total = vals.reduce((acc, v) => acc + v, 0);
+        const avg = total / vals.length;
+        let rec = "Pass / Not Yet Ready";
+        if (avg >= 4.0) rec = "Strong Hire — Ready for 90-Day Ramp";
+        else if (avg >= 3.0) rec = "Hire with Targeted Coaching";
+        return { total, avg, rec };
+      }
+
+      function updateBarsSummary() {
+        const s = getBarsSummary();
+        document.getElementById("bars-avg-score").textContent = s.avg.toFixed(1);
+        document.getElementById("bars-total-pts").textContent = s.total;
+        document.getElementById("bars-recommendation").textContent = s.rec;
+      }
+
+      function renderOnboardingLadder() {
+        const title = state.roleTitle.trim() || "Office & Operations Coordinator";
+        document.getElementById("ladder-role-title").textContent = title;
+        const { day1, day90 } = getSplitDuties();
+
+        const day1Names = day1.length ? day1.map((d) => d.label) : ["Core Office Intake & Spreadsheets"];
+        const day90First = day90.slice(0, 2).map((d) => d.label);
+        const day90Rest = day90.slice(2).map((d) => d.label);
+
+        document.getElementById("ladder-grid-container").innerHTML = `
+          <div class="ladder-card phase-1">
+            <span class="badge badge-teal" style="margin-bottom:0.5rem;">Days 1–30</span>
+            <h4>Core Workflows &amp; Accuracy</h4>
+            <ul>
+              <li>Master Day-1 Must-Haves: <strong>${day1Names.join(", ")}</strong>.</li>
+              <li>Shadow supervisor on daily checklists and standard templates.</li>
+              <li>Complete first 2 weeks of routine logs with 95%+ accuracy.</li>
+            </ul>
+            <div class="checkin-box"><strong>Weekly Check-In Target:</strong> 20-min Friday review of completed work and quick-fix coaching.</div>
+          </div>
+
+          <div class="ladder-card phase-2">
+            <span class="badge badge-slate" style="margin-bottom:0.5rem;">Days 31–60</span>
+            <h4>Independent Ownership &amp; Exceptions</h4>
+            <ul>
+              <li>Run Day-1 workflows independently with minimal supervisor review.</li>
+              <li>Begin structured training on: <strong>${day90First.length ? day90First.join(", ") : "Secondary office workflows"}</strong>.</li>
+              <li>Handle routine client/vendor exceptions using written escalation rules.</li>
+            </ul>
+            <div class="checkin-box"><strong>Weekly Check-In Target:</strong> Bi-weekly 15-min audit of edge cases and time-management priorities.</div>
+          </div>
+
+          <div class="ladder-card phase-3">
+            <span class="badge badge-slate" style="margin-bottom:0.5rem;">Days 61–90</span>
+            <h4>Cross-Training &amp; Process Improvements</h4>
+            <ul>
+              <li>Add remaining trained duties: <strong>${day90Rest.length ? day90Rest.join(", ") : "Backup coverage & monthly close support"}</strong>.</li>
+              <li>Document 1–2 SOP updates to speed up recurring weekly tasks.</li>
+              <li>Complete 90-day milestone review and confirm full solo ownership.</li>
+            </ul>
+            <div class="checkin-box"><strong>Weekly Check-In Target:</strong> Day-90 performance sign-off and 6-month growth goal check.</div>
+          </div>
+        `;
+      }
+
+      /* ----------------------------------------------------------------------
+         7. MODULE 4: PRINT / SAVE 1-PAGE ACTION PLAN
+         ---------------------------------------------------------------------- */
+      function populateAndPrintActionPlan() {
+        const m = calculateModel();
+        const county = COUNTIES[state.county];
+        const title = state.roleTitle.trim() || "Office & Operations Coordinator";
+        const { day1, day90 } = getSplitDuties();
+        const bars = getBarsSummary();
+        const lowRange = Math.max(county.minWage2027, state.wage);
+        const highRange = lowRange + 2.50;
+        const today = new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+
+        const riskNotes = [];
+        if (state.expPremium > 0) riskNotes.push(`+${Math.round(state.expPremium * 100)}% Exp. Pay Premium`);
+        if (state.turnoverRisk) riskNotes.push("12-Mo Turnover Refill Active");
+        const riskStr = riskNotes.length ? riskNotes.join(" &bull; ") : "Standard Baseline (No Extra Risk Toggles)";
+
+        document.getElementById("print-action-plan").innerHTML = `
+          <div class="print-header">
+            <div>
+              <h1>Tri-State Skills-First Hiring Action Plan</h1>
+              <div style="font-size:9.5pt;color:#334155;margin-top:2px;">
+                <strong>Role:</strong> ${escapeHtml(title)} &nbsp;|&nbsp; <strong>Region:</strong> ${county.name} (2027 Min: ${fmtHourly(county.minWage2027)}/hr)
+              </div>
+            </div>
+            <div class="print-meta">
+              <div>Generated: ${today}</div>
+              <div>${county.payLawLabel}</div>
+            </div>
+          </div>
+
+          <div class="print-section">
+            <h2>1. Year-1 Financial Summary (Wait vs. Hire &amp; Train)</h2>
+            <div class="print-kpi-row">
+              <div class="print-kpi"><small>Wait for Ready-Made</small><strong>${fmtCurrency(m.wait.total)}</strong></div>
+              <div class="print-kpi"><small>Hire &amp; Train</small><strong>${fmtCurrency(m.train.total)}</strong></div>
+              <div class="print-kpi"><small>Net Year-1 Advantage</small><strong>${m.netSavings >= 0 ? fmtCurrency(m.netSavings) + " Saved" : fmtCurrency(Math.abs(m.netSavings)) + " (Wait)"}</strong></div>
+              <div class="print-kpi"><small>Speed to Seated Hire</small><strong>${state.assumptions.daysTrain} vs. ${state.assumptions.daysWait} Days</strong></div>
+            </div>
+            <div style="font-size:8.2pt;color:#475569;">
+              <strong>Inputs:</strong> ${fmtHourly(state.wage)}/hr target wage (+${state.assumptions.burdenPct}% payroll burden = ${fmtHourly(m.burdenedDaily)}/day) &bull; Direct Recruiting: ${fmtCurrency(state.assumptions.recruitCost)} &bull; <strong>Risk Toggles:</strong> ${riskStr}.
+            </div>
+          </div>
+
+          <div class="print-section">
+            <h2>2. Redesigned Skills-First Job Posting (Overload Score: ${state.selectedDomains.size} / 8)</h2>
+            <div style="font-size:8.5pt;margin-bottom:5px;">
+              <strong>Recommended Pay Range:</strong> ${fmtHourly(lowRange)} – ${fmtHourly(highRange)}/hr &nbsp;|&nbsp; <strong>Hiring Method:</strong> 30-Minute Practical Skills Check (No arbitrary ${state.expRequired}-yr gate).
+            </div>
+            <div class="print-two-col">
+              <div class="print-box">
+                <strong>Day-1 Must-Haves (Hire For):</strong>
+                <ul>${day1.map((d) => `<li>${d.label}</li>`).join("")}</ul>
+              </div>
+              <div class="print-box">
+                <strong>First 90 Days (We Will Train You):</strong>
+                <ul>${(day90.length ? day90 : [{ label: "Cross-training & process improvements" }]).map((d) => `<li>${d.label}</li>`).join("")}</ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="print-section">
+            <h2>3. 30-Minute Skills Check &amp; BARS Evaluation</h2>
+            <div class="print-box">
+              <div><strong>Work Sample:</strong> Part A (20 min) 15-Row Vendor Expense Cleanup (6 built-in errors) + Part B (10 min) 4-Sentence Prioritization Email.</div>
+              <div style="margin-top:4px;">
+                <strong>Candidate:</strong> ${state.candidateName.trim() ? escapeHtml(state.candidateName.trim()) : "________________________"} &nbsp;|&nbsp;
+                <strong>BARS Score:</strong> ${bars.avg.toFixed(1)} / 5.0 (${bars.total}/20 pts) &nbsp;|&nbsp;
+                <strong>Band:</strong> ${bars.rec}
+              </div>
+            </div>
+          </div>
+
+          <div class="print-section">
+            <h2>4. 30–60–90 Day Onboarding Milestones</h2>
+            <div class="print-three-col">
+              <div class="print-box">
+                <strong>Days 1–30: Core Accuracy</strong>
+                <ul>
+                  <li>Master Day-1 workflows</li>
+                  <li>95%+ log accuracy</li>
+                  <li>Weekly 20-min check-in</li>
+                </ul>
+              </div>
+              <div class="print-box">
+                <strong>Days 31–60: Ownership</strong>
+                <ul>
+                  <li>Solo Day-1 execution</li>
+                  <li>Train on secondary duties</li>
+                  <li>Handle routine exceptions</li>
+                </ul>
+              </div>
+              <div class="print-box">
+                <strong>Days 61–90: Cross-Train</strong>
+                <ul>
+                  <li>Full role coverage</li>
+                  <li>Update 1–2 team SOPs</li>
+                  <li>Day-90 milestone sign-off</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="print-footer">
+            <span>Tri-State Skills-First Hiring Lab &bull; Cody Steffen (github.com/codysteffen-sys/tri-state-hiring-lab)</span>
+            <span>Planning estimates only; not formal accounting or legal advice.</span>
+          </div>
+        `;
+
+        window.print();
+      }
+
+      /* ----------------------------------------------------------------------
+         8. EVENT LISTENERS & INITIALIZATION
+         ---------------------------------------------------------------------- */
+      function setCounty(countyKey, updateWageToDefault) {
+        state.county = countyKey;
+        const c = COUNTIES[countyKey];
+
+        document.querySelectorAll(".county-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.county === countyKey);
+        });
+
+        document.getElementById("ctx-county-name").textContent = c.name;
+        document.getElementById("ctx-min-wage").textContent = `2027 Min Wage: ${fmtHourly(c.minWage2027)}/hr`;
+        document.getElementById("ctx-pay-law").textContent = c.payLawLabel;
+
+        if (updateWageToDefault) {
+          state.wage = c.defaultWage;
+          document.getElementById("input-wage").value = c.defaultWage.toFixed(2);
+          document.getElementById("range-wage").value = c.defaultWage;
+        }
+
+        renderSimulator();
+        renderRoleOverload();
+      }
+
+      function bindEvents() {
+        // County switcher
+        document.querySelectorAll(".county-btn").forEach((btn) => {
+          btn.addEventListener("click", () => setCounty(btn.dataset.county, true));
+        });
+
+        // Wage inputs
+        const rangeWage = document.getElementById("range-wage");
+        const inputWage = document.getElementById("input-wage");
+        rangeWage.addEventListener("input", () => {
+          state.wage = parseFloat(rangeWage.value) || 0;
+          inputWage.value = state.wage.toFixed(2);
+          renderSimulator();
+          renderRoleOverload();
+        });
+        inputWage.addEventListener("input", () => {
+          const val = parseFloat(inputWage.value);
+          if (!isNaN(val) && val >= 0) {
+            state.wage = val;
+            rangeWage.value = Math.min(45, Math.max(15, val));
+            renderSimulator();
+            renderRoleOverload();
+          }
+        });
+
+        // Headcount
+        document.getElementById("input-headcount").addEventListener("input", (e) => {
+          state.headcount = Math.max(1, parseInt(e.target.value, 10) || 1);
+          renderSimulator();
+          renderRoleOverload();
+        });
+
+        // Experienced Pay Premium segmented control
+        document.querySelectorAll(".seg-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.expPremium = parseFloat(btn.dataset.premium);
+            document.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderSimulator();
+          });
+        });
+
+        // 12-Month Turnover Risk toggle
+        document.getElementById("toggle-turnover").addEventListener("change", (e) => {
+          state.turnoverRisk = e.target.checked;
+          renderSimulator();
+        });
+
+        // Collapsible Assumptions
+        const asmMap = [
+          ["asm-burden", "burdenPct"],
+          ["asm-recruit", "recruitCost"],
+          ["asm-days-wait", "daysWait"],
+          ["asm-days-train", "daysTrain"],
+          ["asm-spillover", "spilloverPct"],
+          ["asm-sup-rate", "supRate"],
+          ["asm-coach-wait", "coachWait"],
+          ["asm-coach-train", "coachTrain"],
+          ["asm-ramp-wks-wait", "rampWksWait"],
+          ["asm-ramp-gap-wait", "rampGapWait"],
+          ["asm-ramp-wks-train", "rampWksTrain"],
+          ["asm-ramp-gap-train", "rampGapTrain"]
+        ];
+        asmMap.forEach(([id, key]) => {
+          document.getElementById(id).addEventListener("input", (e) => {
+            const val = parseFloat(e.target.value);
+            if (!isNaN(val) && val >= 0) {
+              state.assumptions[key] = val;
+              renderSimulator();
+            }
+          });
+        });
+
+        // Reset Defaults
+        document.getElementById("btn-reset-sim").addEventListener("click", () => {
+          state.assumptions = {
+            burdenPct: 20, recruitCost: 1200, daysWait: 64, daysTrain: 21,
+            spilloverPct: 50, supRate: 38, coachWait: 12, coachTrain: 36,
+            rampWksWait: 4, rampGapWait: 25, rampWksTrain: 10, rampGapTrain: 40
+          };
+          asmMap.forEach(([id, key]) => {
+            document.getElementById(id).value = state.assumptions[key];
+          });
+          state.expPremium = 0;
+          document.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.premium === "0"));
+          state.turnoverRisk = false;
+          document.getElementById("toggle-turnover").checked = false;
+          setCounty(state.county, true);
+          showToast("Simulator assumptions reset to defaults.");
+        });
+
+        // Module 2 inputs
+        document.getElementById("input-role-title").addEventListener("input", (e) => {
+          state.roleTitle = e.target.value;
+          renderRoleOverload();
+          renderOnboardingLadder();
+        });
+        document.getElementById("range-exp").addEventListener("input", (e) => {
+          state.expRequired = parseInt(e.target.value, 10) || 0;
+          renderRoleOverload();
+        });
+        document.getElementById("btn-copy-posting").addEventListener("click", () => {
+          copyTextToClipboard(getPlainTextAfterPosting(), "Improved job posting copied!");
+        });
+
+        // Module 3 Sub-tabs
+        document.querySelectorAll(".sub-tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = btn.dataset.subtab;
+            document.querySelectorAll(".sub-tab-btn").forEach((b) => {
+              b.classList.toggle("active", b === btn);
+              b.setAttribute("aria-selected", b === btn ? "true" : "false");
+            });
+            document.querySelectorAll(".sub-panel").forEach((p) => {
+              p.classList.toggle("active", p.id === "subpanel-" + target);
+            });
+          });
+        });
+
+        // Copy 15-Row CSV
+        document.getElementById("btn-copy-csv").addEventListener("click", () => {
+          const header = "Row,Date,Vendor,Category,Amount,Notes";
+          const lines = EXPENSE_ROWS.map((r) => `${r.id},"${r.date}","${r.vendor}","${r.cat}","${r.amount}","${r.notes}"`);
+          copyTextToClipboard([header, ...lines].join("\n"), "15-row candidate CSV copied!");
+        });
+
+        // Candidate Name
+        document.getElementById("input-candidate-name").addEventListener("input", (e) => {
+          state.candidateName = e.target.value;
+        });
+
+        // Print Action Plan
+        document.getElementById("btn-print-plan").addEventListener("click", populateAndPrintActionPlan);
+      }
+
+      // Initialize on DOM ready
+      window.addEventListener("DOMContentLoaded", () => {
+        initDomainsUI();
+        initExpenseTable();
+        initBarsScorer();
+        bindEvents();
+        setCounty("sussex", true);
+        renderOnboardingLadder();
+      });
+    })();
+  </script>
+</body>
+</html>
